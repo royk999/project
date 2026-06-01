@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"echo \\\"=== venv python ===\\\" && ls .venv/bin/python* 2>/dev/null && echo \\\"=== langgraph installed? ===\\\" && .venv/bin/python -c \\\"import langgraph; print('langgraph', langgraph.__version_...",
+  "error": "Exit code 2\n=== venv python ===",
+  "timestamp": "2026-06-01T12:24:27.087Z",
+  "retry_count": 1
+}

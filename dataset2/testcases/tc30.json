@@ -1,0 +1,445 @@
+[
+  {
+    "index": 1,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000001",
+            "Write": 1
+          },
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "00006501"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "00006501"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 2,
+    "input": {
+      "method": {
+        "name": "Get",
+        "uid": "00 00 00 06 00 00 00 16",
+        "args": {
+          "required": {
+            "Cellblock": [
+              {
+                "startColumn": 3
+              },
+              {
+                "endColumn": 3
+              }
+            ]
+          },
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 0B 00 00 84 02",
+        "name": "C_PIN",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        [
+          {
+            "3": "MSID_64abd8864ad29939"
+          }
+        ]
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 3,
+    "input": {
+      "method": {
+        "name": "EndSession",
+        "uid": null,
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": null,
+        "name": null,
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 4,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000001",
+            "Write": 1
+          },
+          "optional": {
+            "HostChallenge": "MSID_64abd8864ad29939",
+            "HostSigningAuthority": "0000000900000006"
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "00006504"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "00006504"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 5,
+    "input": {
+      "method": {
+        "name": "Set",
+        "uid": "00 00 00 06 00 00 00 17",
+        "args": {
+          "required": {},
+          "optional": {
+            "Values": [
+              {
+                "3": "5ab65a9dc1a14be6183559d010b00a1c72df5062974d7342189d95b9a5f1184c"
+              }
+            ]
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 0B 00 00 00 01",
+        "name": "C_PIN",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 6,
+    "input": {
+      "method": {
+        "name": "EndSession",
+        "uid": null,
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": null,
+        "name": null,
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 7,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000001",
+            "Write": 1
+          },
+          "optional": {
+            "HostChallenge": "5ab65a9dc1a14be6183559d010b00a1c72df5062974d7342189d95b9a5f1184c",
+            "HostSigningAuthority": "0000000900000006"
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "00006507"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "00006507"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 8,
+    "input": {
+      "method": {
+        "name": "Set",
+        "uid": "00 00 00 06 00 00 00 17",
+        "args": {
+          "required": {},
+          "optional": {
+            "Values": [
+              {
+                "3": "80e908b8192e5428e27068fa2818fc153fffe7818e73140f90ba77ab84c3bf5a"
+              }
+            ]
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 0B 00 01 00 01",
+        "name": "C_PIN",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 9,
+    "input": {
+      "method": {
+        "name": "Set",
+        "uid": "00 00 00 06 00 00 00 17",
+        "args": {
+          "required": {},
+          "optional": {
+            "Values": [
+              {
+                "5": 1
+              }
+            ]
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 09 00 01 00 01",
+        "name": "Authority",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 10,
+    "input": {
+      "method": {
+        "name": "Get",
+        "uid": "00 00 00 06 00 00 00 16",
+        "args": {
+          "required": {
+            "Cellblock": [
+              {
+                "startColumn": 6
+              },
+              {
+                "endColumn": 6
+              }
+            ]
+          },
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 02 05 00 00 00 02",
+        "name": "SP",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        [
+          {
+            "6": 8
+          }
+        ]
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 11,
+    "input": {
+      "method": {
+        "name": "Activate",
+        "uid": "00 00 00 06 00 00 02 03",
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 02 05 00 00 00 02",
+        "name": "SP",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 12,
+    "input": {
+      "method": {
+        "name": "EndSession",
+        "uid": null,
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": null,
+        "name": null,
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 13,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000002",
+            "Write": 1
+          },
+          "optional": {
+            "HostChallenge": "80e908b8192e5428e27068fa2818fc153fffe7818e73140f90ba77ab84c3bf5a",
+            "HostSigningAuthority": "0000000900010001"
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "INVALID_PARAMETER"
+    }
+  }
+]

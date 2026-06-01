@@ -1,0 +1,849 @@
+[
+  {
+    "index": 1,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000001",
+            "Write": 1
+          },
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "00006501"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "00006501"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 2,
+    "input": {
+      "method": {
+        "name": "Get",
+        "uid": "00 00 00 06 00 00 00 16",
+        "args": {
+          "required": {
+            "Cellblock": [
+              {
+                "startColumn": 3
+              },
+              {
+                "endColumn": 3
+              }
+            ]
+          },
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 0B 00 00 84 02",
+        "name": "C_PIN",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        [
+          {
+            "3": "MSID_88a8367ec7663544"
+          }
+        ]
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 3,
+    "input": {
+      "method": {
+        "name": "EndSession",
+        "uid": null,
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": null,
+        "name": null,
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 4,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000001",
+            "Write": 1
+          },
+          "optional": {
+            "HostChallenge": "MSID_88a8367ec7663544",
+            "HostSigningAuthority": "0000000900000006"
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "00006504"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "00006504"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 5,
+    "input": {
+      "method": {
+        "name": "Set",
+        "uid": "00 00 00 06 00 00 00 17",
+        "args": {
+          "required": {},
+          "optional": {
+            "Values": [
+              {
+                "3": "9f2b3c2a8935075e5cab3cd3111916e6da6f3622a3b4d6db613b5bf276119e06"
+              }
+            ]
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 0B 00 00 00 01",
+        "name": "C_PIN",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 6,
+    "input": {
+      "method": {
+        "name": "EndSession",
+        "uid": null,
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": null,
+        "name": null,
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 7,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000001",
+            "Write": 1
+          },
+          "optional": {
+            "HostChallenge": "9f2b3c2a8935075e5cab3cd3111916e6da6f3622a3b4d6db613b5bf276119e06",
+            "HostSigningAuthority": "0000000900000006"
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "00006507"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "00006507"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 8,
+    "input": {
+      "method": {
+        "name": "Set",
+        "uid": "00 00 00 06 00 00 00 17",
+        "args": {
+          "required": {},
+          "optional": {
+            "Values": [
+              {
+                "3": "2b1d8ff82dbf176076f127aca66c6b8c32a9b810c19258eb90d6acd390cafb19"
+              }
+            ]
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 0B 00 01 00 01",
+        "name": "C_PIN",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 9,
+    "input": {
+      "method": {
+        "name": "Set",
+        "uid": "00 00 00 06 00 00 00 17",
+        "args": {
+          "required": {},
+          "optional": {
+            "Values": [
+              {
+                "5": 1
+              }
+            ]
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 09 00 01 00 01",
+        "name": "Authority",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 10,
+    "input": {
+      "method": {
+        "name": "Get",
+        "uid": "00 00 00 06 00 00 00 16",
+        "args": {
+          "required": {
+            "Cellblock": [
+              {
+                "startColumn": 6
+              },
+              {
+                "endColumn": 6
+              }
+            ]
+          },
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 02 05 00 00 00 02",
+        "name": "SP",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        [
+          {
+            "6": 8
+          }
+        ]
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 11,
+    "input": {
+      "method": {
+        "name": "Activate",
+        "uid": "00 00 00 06 00 00 02 03",
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 02 05 00 00 00 02",
+        "name": "SP",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 12,
+    "input": {
+      "method": {
+        "name": "EndSession",
+        "uid": null,
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": null,
+        "name": null,
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": {
+        "required": {},
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 13,
+    "input": {
+      "method": {
+        "name": "StartSession",
+        "uid": "00 00 00 00 00 00 FF 02",
+        "args": {
+          "required": {
+            "HostSessionID": 1,
+            "SPID": "0000020500000002",
+            "Write": 1
+          },
+          "optional": {
+            "HostChallenge": "2b1d8ff82dbf176076f127aca66c6b8c32a9b810c19258eb90d6acd390cafb19",
+            "HostSigningAuthority": "0000000900010001"
+          }
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "method": {
+        "name": "SyncSession",
+        "uid": "00 00 00 00 00 00 FF 03",
+        "args": {
+          "required": {
+            "HostSessionID": "00000001",
+            "SPSessionID": "0000650d"
+          },
+          "optional": {}
+        }
+      },
+      "return_values": {
+        "required": {
+          "HostSessionID": "00000001",
+          "SPSessionID": "0000650d"
+        },
+        "optional": {}
+      },
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 14,
+    "input": {
+      "method": {
+        "name": "StartTransaction",
+        "uid": "00 00 00 06 00 00 FF 10",
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 02 05 00 00 00 02",
+        "name": "SP",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 15,
+    "input": {
+      "method": {
+        "name": "Properties",
+        "uid": "00 00 00 00 00 00 FF 01",
+        "args": [
+          {
+            "HostProperties": {
+              "MaxComPacketSize": "0854",
+              "MaxPacketSize": "07ec",
+              "MaxIndTokenSize": "07c8",
+              "MaxPackets": 1,
+              "MaxSubpackets": 1,
+              "MaxMethods": 1
+            }
+          }
+        ]
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        {
+          "Properties": {
+            "MaxComPacketSize": "010200",
+            "MaxResponseComPacketSize": "010200",
+            "MaxPacketSize": "0101ec",
+            "MaxIndTokenSize": "010004",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 3,
+            "MaxAuthentications": 5,
+            "MaxSessions": 1,
+            "MaxTransactionLimit": 1,
+            "DefSessionTimeout": 0
+          }
+        },
+        {
+          "HostProperties": {
+            "MaxComPacketSize": "0854",
+            "MaxPacketSize": "07ec",
+            "MaxIndTokenSize": "07c8",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 1,
+            "MaxResponseComPacketSize": "0854"
+          }
+        }
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 16,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "285 ~ 292"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-1"
+      }
+    }
+  },
+  {
+    "index": 17,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "286 ~ 293"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-2"
+      }
+    }
+  },
+  {
+    "index": 18,
+    "input": {
+      "method": {
+        "name": "Properties",
+        "uid": "00 00 00 00 00 00 FF 01",
+        "args": [
+          {
+            "HostProperties": {
+              "MaxComPacketSize": "0857",
+              "MaxPacketSize": "07ef",
+              "MaxIndTokenSize": "07cb",
+              "MaxPackets": 1,
+              "MaxSubpackets": 1,
+              "MaxMethods": 1
+            }
+          }
+        ]
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        {
+          "Properties": {
+            "MaxComPacketSize": "010200",
+            "MaxResponseComPacketSize": "010200",
+            "MaxPacketSize": "0101ec",
+            "MaxIndTokenSize": "010004",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 3,
+            "MaxAuthentications": 5,
+            "MaxSessions": 1,
+            "MaxTransactionLimit": 1,
+            "DefSessionTimeout": 3
+          }
+        },
+        {
+          "HostProperties": {
+            "MaxComPacketSize": "0857",
+            "MaxPacketSize": "07ef",
+            "MaxIndTokenSize": "07cb",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 1,
+            "MaxResponseComPacketSize": "0857"
+          }
+        }
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 19,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "288 ~ 295"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-4"
+      }
+    }
+  },
+  {
+    "index": 20,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "289 ~ 296"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-5"
+      }
+    }
+  },
+  {
+    "index": 21,
+    "input": {
+      "method": {
+        "name": "Properties",
+        "uid": "00 00 00 00 00 00 FF 01",
+        "args": [
+          {
+            "HostProperties": {
+              "MaxComPacketSize": "085a",
+              "MaxPacketSize": "07f2",
+              "MaxIndTokenSize": "07ce",
+              "MaxPackets": 1,
+              "MaxSubpackets": 1,
+              "MaxMethods": 1
+            }
+          }
+        ]
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        {
+          "Properties": {
+            "MaxComPacketSize": "010200",
+            "MaxResponseComPacketSize": "010200",
+            "MaxPacketSize": "0101ec",
+            "MaxIndTokenSize": "010004",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 3,
+            "MaxAuthentications": 5,
+            "MaxSessions": 1,
+            "MaxTransactionLimit": 1,
+            "DefSessionTimeout": 6
+          }
+        },
+        {
+          "HostProperties": {
+            "MaxComPacketSize": "085a",
+            "MaxPacketSize": "07f2",
+            "MaxIndTokenSize": "07ce",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 1,
+            "MaxResponseComPacketSize": "085a"
+          }
+        }
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 22,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "291 ~ 298"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-7"
+      }
+    }
+  },
+  {
+    "index": 23,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "292 ~ 299"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-8"
+      }
+    }
+  },
+  {
+    "index": 24,
+    "input": {
+      "method": {
+        "name": "Properties",
+        "uid": "00 00 00 00 00 00 FF 01",
+        "args": [
+          {
+            "HostProperties": {
+              "MaxComPacketSize": "085d",
+              "MaxPacketSize": "07f5",
+              "MaxIndTokenSize": "07d1",
+              "MaxPackets": 1,
+              "MaxSubpackets": 1,
+              "MaxMethods": 1
+            }
+          }
+        ]
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        {
+          "Properties": {
+            "MaxComPacketSize": "010200",
+            "MaxResponseComPacketSize": "010200",
+            "MaxPacketSize": "0101ec",
+            "MaxIndTokenSize": "010004",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 3,
+            "MaxAuthentications": 5,
+            "MaxSessions": 1,
+            "MaxTransactionLimit": 1,
+            "DefSessionTimeout": 9
+          }
+        },
+        {
+          "HostProperties": {
+            "MaxComPacketSize": "085d",
+            "MaxPacketSize": "07f5",
+            "MaxIndTokenSize": "07d1",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 1,
+            "MaxResponseComPacketSize": "085d"
+          }
+        }
+      ],
+      "status_codes": "SUCCESS"
+    }
+  },
+  {
+    "index": 25,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "294 ~ 301"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-10"
+      }
+    }
+  },
+  {
+    "index": 26,
+    "input": {
+      "command": "Read",
+      "args": {
+        "LBA": "295 ~ 302"
+      }
+    },
+    "output": {
+      "command": "Read",
+      "args": {
+        "result": "Background Data 84-11"
+      }
+    }
+  },
+  {
+    "index": 27,
+    "input": {
+      "method": {
+        "name": "StartTransaction",
+        "uid": "00 00 00 06 00 00 FF 10",
+        "args": {
+          "required": {},
+          "optional": {}
+        }
+      },
+      "invoking_id": {
+        "uid": "00 00 02 05 00 00 00 02",
+        "name": "SP",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [],
+      "status_codes": "INVALID_PARAMETER"
+    }
+  }
+]

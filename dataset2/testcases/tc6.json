@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1,
+    "input": {
+      "method": {
+        "name": "Properties",
+        "uid": "00 00 00 00 00 00 FF 01",
+        "args": [
+          {
+            "HostProperties": {
+              "MaxComPacketSize": "1000",
+              "MaxPacketSize": "0fec",
+              "MaxIndTokenSize": "0fc8",
+              "MaxPackets": 1,
+              "MaxSubpackets": 1,
+              "MaxMethods": 1
+            }
+          }
+        ]
+      },
+      "invoking_id": {
+        "uid": "00 00 00 00 00 00 00 FF",
+        "name": "Session Manager UID",
+        "type": null
+      },
+      "status_codes": "SUCCESS"
+    },
+    "output": {
+      "return_values": [
+        {
+          "HostProperties": {
+            "MaxComPacketSize": "1000",
+            "MaxPacketSize": "0fec",
+            "MaxIndTokenSize": "0fc8",
+            "MaxPackets": 1,
+            "MaxSubpackets": 1,
+            "MaxMethods": 1
+          }
+        }
+      ],
+      "status_codes": "SUCCESS"
+    }
+  }
+]

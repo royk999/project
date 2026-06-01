@@ -1,0 +1,88 @@
+# Rule-based Helper Library
+
+## Paradigm
+
+Rule-based helper library simulates or validates each step. The flow is as follows:
+1. Send LLM a json object containing the "input" and the required "input" format for each method.
+2. LLM returns a json object in the required format.
+3. Based on the returned json, send LLM a json object containing the "output" and the required "output" format.
+4. LLm returns a json object in the required format.
+5. the library changes the current opal state or simulates the output, or validates the output based on the current opal state and the output.
+
+Note that in every step, the library requires to make a call to LLM.
+
+## Library structure
+
+```
+├── src
+│   ├── lib
+│   │   └── methods
+│   │   └── commands
+│   └── __init__.py
+│   └── engine.py
+│   └── llm.py
+│   └── models.py
+│   └── state.py
+│   └── utils.py
+```
+- lib: contains the implementation of methods and commands.
+    - methods: contains the implementation of each method. Each method is implemented in a separate file. The name of the file is the same as the name of the method.
+    - commands: contains the implementation of each command. Each command is implemented in a separate file. The name of the file is the same as the name of the command.
+- engine.py: contains the implementation of the engine that runs the rule-based helper library. It contains the main loop that runs the library and calls the methods and commands.
+- llm.py: contains the implementation of the LLM class that interacts with the LLM. It contains the implementation of the method that sends a json object to the LLM and receives a json object from the LLM.
+- models.py: contains the implementation of the data models used in the library. It contains the implementation of the MethodInput class that represents the input for each method, and the OpalState class that represents the current state of the opal.
+- state.py: contains the implementation of the OpalState class that represents the current state of the opal. It contains the implementation of the methods that change the state of the opal based on the output of each method.
+- utils.py: contains the implementation of the utility functions used in the library. It contains the implementation of the functions that normalize the output from the LLM and validate the output based on the current state of the opal.
+
+## Documentation for LLM developers
+
+The main goal is to implement the `normalize` method in the `LLMClient` class, in `llm.py`. Please refer the function signature and the annotation explaining the arugment and return of the function.
+
+```
+class LLMClient:
+    '''
+    Interface for interacting with a language model. The main purpose of this class is to provide a method for normalizing LLM output according to a specified schema.
+    '''
+    def normalize(self, output: Dict[str, Any], schema: Dict[str, Any], context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        '''
+        Normalize the output of the language model according to the specified schema.
+        Args:
+            output: The raw output from the language model.
+            schema: The schema to normalize against.
+            context: Optional additional context that may be useful for normalization.
+        Returns:
+            A dictionary containing the normalized output.
+        '''
+        raise NotImplementedError
+```
+
+Below is the helpful information for LLM developers to implement the `normalize` method.
+
+1. The required "input" json format is given by
+```
+{
+    "method": {
+        "name": "method name",
+        "uid": "method uid",
+        "args": {
+            "required": required arguments,
+            "optional": optional arguments
+        }
+    },
+    "invoking_id": {
+        "uid": "uid of the object that invokes the method",
+        "name": "name of the object that invokes the method"
+    },
+    "status_codes": "status codes for the method execution"
+}
+```
+or
+```
+{
+    "command": "command name",
+    "args": arguments for the command
+}
+```
+
+2. The required "output" json format is not general, and it is given by the "required_output_schema" method of each method.
+

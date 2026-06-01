@@ -1,0 +1,123 @@
+case_id		step_index	level	message
+tc5.json	1		ERROR	Properties failed: status INVALID_PARAMETER
+tc7.json	1		ERROR	Properties failed: status INVALID_PARAMETER
+tc11.json	9		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got SUCCESS
+tc12.json	9		ERROR	StartSession status mismatch: expected SUCCESS, got NOT_AUTHORIZED
+tc13.json	9		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got SUCCESS
+tc14.json	9		ERROR	StartSession status mismatch: expected SUCCESS, got NOT_AUTHORIZED
+tc16.json	9		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got SUCCESS
+tc19.json	26		WARNING	Set target row is not cached in state
+tc20.json	26		WARNING	Set target row is not cached in state
+tc20.json	26		ERROR	Set failed: status NOT_AUTHORIZED
+tc21.json	28		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got SUCCESS
+tc22.json	26		WARNING	Set target row is not cached in state
+tc22.json	26		ERROR	Set failed: status NOT_AUTHORIZED
+tc23.json	26		WARNING	Set target row is not cached in state
+tc24.json	29		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got SUCCESS
+tc28.json	12		ERROR	Activate failed: status INVALID_PARAMETER
+tc29.json	11		ERROR	StartSession status mismatch: expected INVALID_PARAMETER, got SUCCESS
+tc30.json	13		ERROR	StartSession status mismatch: expected SUCCESS, got INVALID_PARAMETER
+tc31.json	10		ERROR	Activate failed: status NOT_AUTHORIZED
+tc33.json	14		WARNING	Set target row is not cached in state
+tc34.json	15		WARNING	Set target row is not cached in state
+tc34.json	15		ERROR	Set failed: status INVALID_PARAMETER
+tc35.json	14		WARNING	Set target row is not cached in state
+tc35.json	14		ERROR	Set failed: status INVALID_PARAMETER
+tc36.json	14		WARNING	Set target row is not cached in state
+tc37.json	14		WARNING	Set target row is not cached in state
+tc37.json	14		ERROR	Set failed: status INVALID_PARAMETER
+tc38.json	15		WARNING	Set target row is not cached in state
+tc39.json	14		WARNING	Set target row is not cached in state
+tc40.json	14		WARNING	Set target row is not cached in state
+tc42.json	18		ERROR	Read result mismatch
+tc43.json	18		ERROR	Write result mismatch
+tc44.json	18		ERROR	Read result mismatch
+tc45.json	19		ERROR	Read result mismatch
+tc46.json	18		ERROR	Read result mismatch
+tc47.json	18		ERROR	Write result mismatch
+tc48.json	18		ERROR	Read result mismatch
+tc49.json	35		ERROR	Read result mismatch
+tc50.json	35		ERROR	Read result mismatch
+tc52.json	33		ERROR	GenKey failed: status NOT_AUTHORIZED
+tc54.json	35		ERROR	Read result mismatch
+tc56.json	33		ERROR	GenKey failed: status INVALID_PARAMETER
+tc57.json	21		ERROR	Read result mismatch
+tc58.json	22		ERROR	Read result mismatch
+tc59.json	20		ERROR	Read result mismatch
+tc60.json	20		ERROR	Write result mismatch
+tc61.json	21		ERROR	Read result mismatch
+tc62.json	20		ERROR	Read result mismatch
+tc63.json	20		ERROR	Read result mismatch
+tc65.json	25		WARNING	No cached table state to validate Get output
+tc66.json	26		WARNING	No cached table state to validate Get output
+tc67.json	21		WARNING	Set target row is not cached in state
+tc67.json	21		ERROR	Set failed: status NOT_AUTHORIZED
+tc68.json	21		WARNING	No cached table state to validate Get output
+tc68.json	21		ERROR	Get failed: status NOT_AUTHORIZED
+tc69.json	20		WARNING	Set target row is not cached in state
+tc70.json	21		WARNING	Set target row is not cached in state
+tc71.json	23		WARNING	No cached table state to validate Get output
+tc72.json	21		WARNING	No cached table state to validate Get output
+tc72.json	21		ERROR	Get failed: status INVALID_PARAMETER
+tc75.json	18		ERROR	Unsupported command: PowerCycle
+tc77.json	17		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got SUCCESS
+tc78.json	19		ERROR	StartSession status mismatch: expected AUTHORITY_LOCKED_OUT, got SUCCESS
+tc79.json	18		ERROR	Unsupported command: PowerCycle
+tc79.json	19		ERROR	StartSession status mismatch: expected SUCCESS, got NOT_AUTHORIZED
+tc80.json	19		ERROR	StartSession status mismatch: expected AUTHORITY_LOCKED_OUT, got SUCCESS
+tc81.json	14		ERROR	Unsupported method: StartTransaction
+tc81.json	16		ERROR	Unsupported method: EndTransaction
+tc81.json	29		ERROR	Get missing column 8
+tc82.json	26		ERROR	Unsupported command: StartTransactionBurst
+tc83.json	14		ERROR	Unsupported method: StartTransaction
+tc84.json	14		ERROR	Unsupported method: StartTransaction
+tc84.json	27		ERROR	Unsupported method: StartTransaction
+tc85.json	14		ERROR	Unsupported method: StartTransaction
+tc85.json	16		ERROR	Unsupported method: EndTransaction
+tc85.json	29		ERROR	Get value mismatch for column 7
+tc85.json	29		ERROR	Get missing column 8
+tc86.json	26		ERROR	Unsupported command: StartTransactionBurst
+tc87.json	14		ERROR	Unsupported method: StartTransaction
+tc87.json	27		ERROR	EndSession failed: status FAIL
+tc88.json	14		ERROR	Unsupported method: StartTransaction
+tc88.json	27		ERROR	Unsupported method: StartTransaction
+tc89.json	14		ERROR	Unsupported command: MalformedComPacketHeader
+tc90.json	14		ERROR	Unsupported command: UnexpectedTokenOutsideMethod
+tc91.json	14		ERROR	Unsupported command: UnexpectedTokenInMethodHeader
+tc92.json	14		ERROR	Unsupported command: InvalidIFSENDTransferLength
+tc93.json	14		ERROR	Unsupported command: MalformedComPacketHeader
+tc94.json	14		ERROR	Unsupported command: UnexpectedTokenOutsideMethod
+tc95.json	14		ERROR	Unsupported command: UnexpectedTokenInMethodHeader
+tc96.json	14		ERROR	Unsupported command: InvalidIFSENDTransferLength
+tc97.json	14		ERROR	Unsupported command: IF_RECV_WithInvalidSessionID
+tc98.json	14		ERROR	Unsupported command: StackReset
+tc98.json	15		WARNING	No cached table state to validate Get output
+tc98.json	15		ERROR	Get failed: status INVALID_PARAMETER
+tc99.json	15		ERROR	Get failed: status INVALID_PARAMETER
+tc99.json	15		ERROR	Get missing column 3
+tc100.json	14		ERROR	HostSessionID mismatch
+tc101.json	14		ERROR	Unsupported command: IF_RECV_WithInvalidSessionID
+tc102.json	14		ERROR	Unsupported command: StackReset
+tc102.json	15		WARNING	No cached table state to validate Get output
+tc103.json	15		ERROR	Get missing column 3
+tc104.json	14		ERROR	StartSession status mismatch: expected SUCCESS, got INVALID_PARAMETER
+tc105.json	26		WARNING	No cached table state to validate Get output
+tc105.json	26		ERROR	Get failed: status NOT_AUTHORIZED
+tc106.json	26		WARNING	Set target row is not cached in state
+tc106.json	26		ERROR	Set failed: status NOT_AUTHORIZED
+tc107.json	26		WARNING	Set target row is not cached in state
+tc107.json	26		ERROR	Set failed: status INVALID_PARAMETER
+tc108.json	26		WARNING	No cached table state to validate Get output
+tc109.json	26		WARNING	No cached table state to validate Get output
+tc110.json	26		WARNING	Set target row is not cached in state
+tc111.json	26		WARNING	Set target row is not cached in state
+tc112.json	26		WARNING	No cached table state to validate Get output
+tc112.json	26		ERROR	Get failed: status INVALID_PARAMETER
+tc113.json	15		WARNING	Set target row is not cached in state
+tc114.json	14		WARNING	Set target row is not cached in state
+tc116.json	15		ERROR	Unsupported command: PowerCycle
+tc116.json	16		ERROR	Read result mismatch
+tc117.json	15		WARNING	Set target row is not cached in state
+tc118.json	14		WARNING	Set target row is not cached in state
+tc120.json	15		ERROR	Unsupported command: PowerCycle
+tc120.json	16		ERROR	Read result mismatch

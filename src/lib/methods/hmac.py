@@ -1,0 +1,35 @@
+from __future__ import annotations
+
+from typing import Dict, Tuple
+
+from .base import MethodRule
+from ..models import MethodInput
+from ..state import OpalState
+from ..utils import normalize_uid
+
+
+class HMACRule(MethodRule):
+    name = "HMAC"
+    """HMAC processes data using an open HMAC stream."""
+
+    def required_output_schema(self, request: MethodInput, state: OpalState) -> Dict[str, Any]:
+        return {"return_values": {"Result": "bytes"}, "status_codes": "SUCCESS"}
+
+    def expected_output(self, request: MethodInput, state: OpalState) -> Dict[str, Any]:
+        return {"status_codes": "SUCCESS"}
+
+    def validate_output(
+        self,
+        request: MethodInput,
+        normalized_output: Dict[str, Any],
+        expected: Dict[str, Any],
+        state: OpalState,
+    ) -> Tuple[list, list]:
+        errors = []
+        uid = normalize_uid(request.invoking_id.uid)
+        if uid and uid not in state.streams.hmac:
+            errors.append("HMAC called without an open HMAC stream")
+        status = normalized_output.get("status_codes")
+        if status and status != "SUCCESS":
+            errors.append(f"HMAC failed: status {status}")
+        return errors, []

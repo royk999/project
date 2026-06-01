@@ -1,0 +1,109 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1780326338597,
+  "projectRoot": "/home/mingeon/project",
+  "techStack": {
+    "languages": [
+      {
+        "name": "Python",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "pyproject.toml"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": "pytest",
+    "lintCommand": "ruff check",
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": "snake_case",
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "artifacts": {
+      "path": "artifacts",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1780326338592,
+      "keyFiles": [
+        "README.md",
+        "opal_proto.h",
+        "sed-opal.c"
+      ]
+    },
+    "dataset": {
+      "path": "dataset",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1780326338594,
+      "keyFiles": [
+        "label.jsonl"
+      ]
+    },
+    "dataset2": {
+      "path": "dataset2",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1780326338595,
+      "keyFiles": [
+        "label.jsonl"
+      ]
+    },
+    "miscellaneous": {
+      "path": "miscellaneous",
+      "purpose": null,
+      "fileCount": 7,
+      "lastAccessed": 1780326338596,
+      "keyFiles": [
+        "TCG_doc.md",
+        "list.md",
+        "method.md",
+        "opal_proto.h",
+        "project.pdf"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 2,
+      "lastAccessed": 1780326338596,
+      "keyFiles": [
+        "readme",
+        "solver.py"
+      ]
+    },
+    "src/lib": {
+      "path": "src/lib",
+      "purpose": "Library code",
+      "fileCount": 6,
+      "lastAccessed": 1780326338597,
+      "keyFiles": [
+        "__init__.py",
+        "engine.py",
+        "llm.py"
+      ]
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}
