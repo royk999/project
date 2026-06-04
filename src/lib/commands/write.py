@@ -40,7 +40,9 @@ class WriteRule(CommandRule):
 
     def _extract_lba_range(self, request: CommandInput) -> Optional[Tuple[int, int]]:
         text = request.args.get("LBA") or request.args.get("lba")
-        return parse_lba_range(text)
+        length = request.args.get("Length") or request.args.get("length")
+        count = request.args.get("Count") or request.args.get("count")
+        return parse_lba_range(text, length=length, count=count)
 
     def expected_output(self, request: CommandInput, state: OpalState) -> Dict[str, Any]:
         lba_range = self._extract_lba_range(request)

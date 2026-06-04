@@ -18,14 +18,9 @@ tc28.json	12		ERROR	Activate status mismatch: expected SUCCESS, got INVALID_PARA
 tc29.json	11		ERROR	StartSession status mismatch: expected INVALID_PARAMETER, got SUCCESS
 tc30.json	13		ERROR	StartSession status mismatch: expected NOT_AUTHORIZED, got INVALID_PARAMETER
 tc31.json	10		ERROR	Activate status mismatch: expected SUCCESS, got NOT_AUTHORIZED
-tc33.json	14		WARNING	Set target row is not cached in state
 tc34.json	15		ERROR	Set status mismatch: expected SUCCESS, got INVALID_PARAMETER
-tc36.json	14		WARNING	Set target row is not cached in state
 tc37.json	14		ERROR	Set status mismatch: expected SUCCESS, got INVALID_PARAMETER
-tc38.json	15		WARNING	Set target row is not cached in state
-tc39.json	14		WARNING	Set target row is not cached in state
 tc39.json	14		ERROR	Set status mismatch: expected INVALID_PARAMETER, got SUCCESS
-tc40.json	14		WARNING	Set target row is not cached in state
 tc40.json	14		ERROR	Set status mismatch: expected INVALID_PARAMETER, got SUCCESS
 tc43.json	18		ERROR	Write result mismatch
 tc45.json	19		ERROR	Read result mismatch
@@ -76,10 +71,8 @@ tc110.json	26		ERROR	Set status mismatch: expected NOT_AUTHORIZED, got SUCCESS
 tc111.json	26		WARNING	Set target row is not cached in state
 tc111.json	26		ERROR	Set status mismatch: expected INVALID_PARAMETER, got SUCCESS
 tc112.json	26		ERROR	Get status mismatch: expected SUCCESS, got INVALID_PARAMETER
-tc113.json	15		WARNING	Set target row is not cached in state
 tc114.json	14		WARNING	Set target row is not cached in state
 tc116.json	16		ERROR	Read result mismatch
-tc117.json	15		WARNING	Set target row is not cached in state
 tc117.json	15		ERROR	Set status mismatch: expected INVALID_PARAMETER, got SUCCESS
 tc118.json	14		WARNING	Set target row is not cached in state
 tc119.json	14		ERROR	Random success output is missing random bytes

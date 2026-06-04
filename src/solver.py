@@ -7,6 +7,7 @@ import traceback
 from typing import Any
 
 from src.lib import OpalState, RuleEngine
+from src.lib.preconfig import seed_preconfig_state
 from src.lib.llm import LLMClient, create_default_llm_client
 from src.lib.models import TestcaseStep
 from src.lib.utils import parse_int, values_equal
@@ -52,7 +53,7 @@ class Solver:
             steps: A list of dictionaries representing the steps of the test case.
             case_id: An optional identifier for the test case, used for logging purposes. Defaults to "unknown" if not provided.
         '''
-        state = OpalState()
+        state = seed_preconfig_state(OpalState())
         try:
             parsed_steps = [self.engine.normalize_input(step) for step in steps]
             if not parsed_steps:

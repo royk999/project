@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import re
 from typing import Optional, Tuple, Any, Dict
 
 _HEX_CHARS = set("0123456789abcdefABCDEF")
+_LBA_NUMBER_RE = re.compile(r"0x[0-9a-fA-F]+|\d+", re.IGNORECASE)
+_LBA_LENGTH_RE = re.compile(r"\b(?:len(?:gth)?|count)\b\s*[:=]?\s*(0x[0-9a-fA-F]+|\d+)", re.IGNORECASE)
 
 
 def normalize_uid(uid: Optional[Any]) -> Optional[str]:
@@ -34,7 +37,7 @@ def parse_int(value: Any) -> Optional[int]:
         s = value.replace(" ", "").strip()
         if not s:
             return None
-        if s.startswith("0x") or any(c in _HEX_CHARS - set("0123456789") for c in s):
+        if s.lower().startswith("0x") or any(c in _HEX_CHARS - set("0123456789") for c in s):
             try:
                 return int(s, 16)
             except ValueError:
@@ -52,21 +55,50 @@ def format_hex(value: Optional[int], width: int = 8) -> Optional[str]:
     return f"{value:0{width}X}"
 
 
-def parse_lba_range(text: Optional[str]) -> Optional[Tuple[int, int]]:
+def _positive_extent(*values: Any) -> Optional[int]:
+    for value in values:
+        parsed = parse_int(value)
+        if parsed is not None and parsed > 0:
+            return parsed
+    return None
+
+
+def parse_lba_range(text: Optional[Any], length: Any = None, count: Any = None) -> Optional[Tuple[int, int]]:
     if text is None:
         return None
-    s = text.replace(" ", "")
-    if "~" in s:
-        left, right = s.split("~", 1)
-        start = parse_int(left)
-        end = parse_int(right)
-        if start is None or end is None:
-            return None
-        return start, end
-    val = parse_int(s)
-    if val is None:
+
+    s = str(text).strip()
+    if not s:
         return None
-    return val, val
+
+    extent = _positive_extent(length, count)
+    exclude_span = None
+    if extent is None:
+        match = _LBA_LENGTH_RE.search(s)
+        if match:
+            parsed = parse_int(match.group(1))
+            if parsed is not None and parsed > 0:
+                extent = parsed
+                exclude_span = match.span(1)
+
+    numbers = []
+    for match in _LBA_NUMBER_RE.finditer(s):
+        if exclude_span is not None and match.span() == exclude_span:
+            continue
+        parsed = parse_int(match.group(0))
+        if parsed is not None:
+            numbers.append(parsed)
+
+    if not numbers:
+        return None
+    if len(numbers) >= 2:
+        start, end = numbers[0], numbers[1]
+        return min(start, end), max(start, end)
+
+    start = numbers[0]
+    if extent is not None:
+        return start, start + extent - 1
+    return start, start
 
 
 def column_key(col_id: int) -> str:
