@@ -16,6 +16,13 @@ class MethodRule:
         name: A string representing the name of the method that this rule applies to.
     '''
     name: str = ""
+    UNKNOWN_REASON_KEY = "_unknown_reason"
+
+    def unknown_expected(self, reason: str) -> Dict[str, Any]:
+        return {self.UNKNOWN_REASON_KEY: reason}
+
+    def is_unknown_expected(self, expected: Optional[Dict[str, Any]]) -> bool:
+        return bool(isinstance(expected, dict) and expected.get(self.UNKNOWN_REASON_KEY))
 
     def required_output_schema(self, request: MethodInput, state: OpalState) -> Dict[str, Any]:
         '''
@@ -42,7 +49,15 @@ class MethodRule:
         normalized = normalize_output_to_schema(output, schema)
         if normalized is not None:
             return normalized
-        return llm.normalize(output, schema, {"method": self.name})
+        return llm.normalize(
+            output,
+            schema,
+            {
+                "role": "output",
+                "entity": "method",
+                "method": self.name,
+            },
+        )
 
     def expected_output(self, request: MethodInput, state: OpalState) -> Dict[str, Any]:
         '''
@@ -115,6 +130,14 @@ class MethodRule:
             expected = None
         else:
             expected = self.expected_output(request, state)
+            if self.is_unknown_expected(expected):
+                return ValidationResult(
+                    valid=True,
+                    errors=[],
+                    warnings=[f"{self.name} validation skipped: {expected[self.UNKNOWN_REASON_KEY]}"],
+                    expected_output=expected,
+                    normalized_output=normalized,
+                )
             errors, warnings = self.validate_output(request, normalized, expected, state)
             if not errors:
                 self.apply_input_and_output(request, normalized, state)

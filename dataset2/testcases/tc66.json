@@ -759,7 +759,7 @@
         }
       },
       "invoking_id": {
-        "uid": "00 00 00 0B 00 03 00 02",
+        "uid": "00 00 00 0B 00 03 00 01",
         "name": "C_PIN",
         "type": null
       },
@@ -810,7 +810,7 @@
           },
           "optional": {
             "HostChallenge": "5e0313869a56fd64a38c8d71ad40e379cb080207636727fa7b8dbff5da4cd8db",
-            "HostSigningAuthority": "0000000900030002"
+            "HostSigningAuthority": "0000000900030001"
           }
         }
       },

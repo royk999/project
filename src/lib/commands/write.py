@@ -10,6 +10,30 @@ from ..utils import normalize_uid, parse_lba_range
 
 class WriteRule(CommandRule):
     name = "Write"
+    """
+    Logic:
+        required_output_schema():
+            require command == "Write" and result to be "pass" or "fail".
+        _extract_lba_range():
+            read request.args["LBA"] first, then request.args["lba"].
+            parse it with parse_lba_range(); invalid or missing text returns None.
+        expected_output():
+            if the LBA range cannot be parsed, expect {"command": "Write", "result": "fail"}.
+            otherwise find the locking range for the start LBA.
+            if that locking range exists and lr.wl == 1, expect fail.
+            if no write lock blocks the range, expect pass.
+        validate_output():
+            if normalized_output.command exists and is not "Write", add "Write output command mismatch".
+            compare normalized_output.result with expected.result.
+            if expected result is present and differs from actual, add "Write result mismatch".
+        apply_input_and_output():
+            if normalized_output.result is not "pass", do nothing.
+            parse the LBA range and read request.args["pattern"].
+            if either is missing, do nothing.
+            resolve the locking range at start LBA and its active_key_uid.
+            if the active key exists in state, copy its version; otherwise leave key_version as None.
+            append a MediaSegment for [start, end] with data "pattern:<request pattern>" and resolved key metadata.
+    """
 
     def required_output_schema(self, request: CommandInput, state: OpalState) -> Dict[str, Any]:
         return {"command": "Write", "result": "pass|fail"}

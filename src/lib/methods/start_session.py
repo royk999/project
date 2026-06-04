@@ -6,18 +6,19 @@ from .base import MethodRule
 from ..models import MethodInput
 from ..state import OpalState
 from ..utils import normalize_uid, parse_int, format_hex, values_equal
+from ..uids import AuthorityUID, CommonUID, MethodUID, ObjectUID, SPUID
 
 GENERIC_HOST_SESSION_NUM = 0x41
 FIRST_TPER_SESSION_NUM = 0x1000
-SYNC_SESSION_UID = "000000000000FF03"
-NULL_UID = "0000000000000000"
-ADMIN_SP_UID = "0000020500000001"
-LOCKING_SP_UID = "0000020500000002"
-ANYBODY_AUTHORITY_UID = "0000000900000001"
-SID_AUTHORITY_UID = "0000000900000006"
-SID_PIN_UID = "0000000B00000001"
-MSID_PIN_UID = "0000000B00008402"
-LOCKING_ADMIN1_PIN_UID = "0000000B00010001"
+SYNC_SESSION_UID = MethodUID.SYNC_SESSION
+NULL_UID = CommonUID.NULL
+ADMIN_SP_UID = SPUID.ADMIN
+LOCKING_SP_UID = SPUID.LOCKING
+ANYBODY_AUTHORITY_UID = AuthorityUID.ANYBODY
+SID_AUTHORITY_UID = AuthorityUID.SID
+SID_PIN_UID = ObjectUID.C_PIN_SID
+MSID_PIN_UID = ObjectUID.C_PIN_MSID
+LOCKING_ADMIN1_PIN_UID = ObjectUID.C_PIN_LOCKING_ADMIN1
 PASSWORD_OPERATION = "PASSWORD"
 CHALLENGE_RESPONSE_OPERATIONS = {"SIGN", "SIGNING", "SYMK", "HMAC"}
 
@@ -57,6 +58,61 @@ def _row_get(row: Optional[Dict[str, Any]], *keys: str) -> Any:
 
 class StartSessionRule(MethodRule):
     name = "StartSession"
+    """
+    Logic:
+        required_output_schema():
+            expect output to be a SyncSession method wrapper with UID 000000000000FF03.
+            require HostSessionID/SPSessionID and allow SPChallenge, SPExchangeCert, SPSigningCert, TransTimeout, InitialCredit, SignedHash.
+            current schema declares status_codes SUCCESS; actual status comparison is driven by expected_output().
+        _expected_status():
+            first check Locking SP lifecycle through _sp_lifecycle_status().
+            if SPID is Locking SP and modeled/observed lifecycle is not manufactured or issued, expect INVALID_PARAMETER.
+            read optional HostSigningAuthority.
+            if no authority is supplied, expect SUCCESS.
+            resolve authority info from defaults and any row data.
+            if authority is a class row, expect INVALID_PARAMETER.
+            if authority is explicitly disabled, expect NOT_AUTHORIZED.
+            if authority operation is EXCHANGE or TPEREXCHANGE, expect INVALID_PARAMETER.
+            if authority operation is SIGN, SIGNING, SYMK, or HMAC, expect SUCCESS because the SP challenge exchange continues later.
+            if operation is not PASSWORD, expect SUCCESS.
+            if PASSWORD has no credential UID, expect INVALID_PARAMETER.
+            if credential tries have reached TryLimit, expect AUTHORITY_LOCKED_OUT.
+            read HostChallenge and expected PIN for the credential.
+            if expected PIN is unknown, expect SUCCESS because the model cannot compare the secret.
+            if HostChallenge is missing or differs from expected PIN by values_equal(), expect NOT_AUTHORIZED.
+            otherwise expect SUCCESS.
+        expected_output():
+            parse required HostSessionID; if missing, default host session id to 1.
+            choose SPSessionID from state.session.next_tsn when present, else state.session.tsn + 1, else FIRST_TPER_SESSION_NUM.
+            format both IDs as 8-hex strings.
+            return a SyncSession response carrying those IDs and the _expected_status().
+        validate_output():
+            treat missing output status as SUCCESS.
+            output status must exactly equal expected status.
+            output method name, when present, must be SyncSession.
+            output method UID, when present, must normalize to 000000000000FF03.
+            extract HostSessionID/SPSessionID from output method args first, then return_values.
+            if HostSessionID exists in output and request, compare them with values_equal().
+            when both expected and actual status are SUCCESS:
+                SPSessionID must parse and be >= FIRST_TPER_SESSION_NUM when present.
+                warn when HostSessionID or SPSessionID is missing.
+                if HostSigningAuthority uses challenge-response operation, output optional values must include SPChallenge.
+        apply_input_and_output():
+            read output status, defaulting missing status to SUCCESS.
+            call _record_password_attempt():
+                for PASSWORD authorities, SUCCESS resets credential tries to 0.
+                NOT_AUTHORIZED increments tries up to TryLimit when a finite limit exists.
+                other statuses do not change tries.
+            if output status is not SUCCESS, clear state.session and return.
+            extract session IDs from output, falling back host ID to request HostSessionID.
+            set hsn to the generic host session number 0x41.
+            set tsn/sp_session_id from output SPSessionID.
+            set host_session_id from output/request HostSessionID.
+            set next_tsn to SPSessionID + 1 when SPSessionID is known.
+            store SPID, HostSigningAuthority, HostExchangeAuthority, Write, SessionTimeout, TransTimeout, and InitialCredit in session state.
+            if output optional TransTimeout or InitialCredit is present, override the request timeout/credit values.
+            if an authority was supplied, set authenticated to whether _expected_status() is SUCCESS; without authority, authenticate the session by default.
+    """
 
     def _sync_response(
         self,
@@ -117,7 +173,7 @@ class StartSessionRule(MethodRule):
         if uid == ANYBODY_AUTHORITY_UID:
             info["operation"] = "NONE"
             return info
-        if uid in {"0000000900000002", "0000000900000003", "0000000900030000"}:
+        if uid in {AuthorityUID.ADMINS, AuthorityUID.MAKERS, AuthorityUID.USERS}:
             info["is_class"] = True
             info["operation"] = "NONE"
             return info

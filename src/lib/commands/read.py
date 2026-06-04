@@ -10,6 +10,36 @@ from ..utils import normalize_uid, parse_lba_range
 
 class ReadRule(CommandRule):
     name = "Read"
+    """
+    Logic:
+        required_output_schema():
+            require command == "Read" and args.result as a string.
+        _extract_lba_range():
+            read request.args["LBA"] first, then request.args["lba"].
+            parse it with parse_lba_range(); invalid or missing text returns None.
+        expected_output():
+            start with result = "Random Data".
+            if no parseable LBA range exists, keep "Random Data".
+            if an LBA range exists:
+                find the locking range for the start LBA.
+                resolve active_key_uid from that locking range, then resolve the key version from state keys.
+                find a cached media segment whose lba_start <= start and lba_end >= end.
+                if a segment exists and there is no read lock (no locking range or lr.rl == 0):
+                    if active key version is unknown, or segment key version is unknown, or versions match:
+                        if segment data starts with "pattern:", expect "Pattern <pattern>".
+                        otherwise expect segment.data, falling back to "Random Data" when data is empty.
+            return {"command": "Read", "args": {"result": result}}.
+        validate_output():
+            if normalized_output.command exists and is not "Read", add "Read output command mismatch".
+            compare normalized_output.args.result with expected.args.result.
+            if expected result is present and the actual result differs, add "Read result mismatch".
+        apply_input_and_output():
+            parse the LBA range again and read normalized_output.args.result.
+            if the LBA range is missing or result is not a string, do nothing.
+            if result does not start with "Pattern " case-insensitively, do nothing.
+            otherwise resolve the current active key uid/version for the start LBA.
+            append a MediaSegment for [start, end] with data "pattern:<returned pattern>" and the resolved key metadata.
+    """
 
     def required_output_schema(self, request: CommandInput, state: OpalState) -> Dict[str, Any]:
         return {"command": "Read", "args": {"result": "string"}}

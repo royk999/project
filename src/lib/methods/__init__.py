@@ -14,10 +14,15 @@ from .delete import DeleteRule
 from .delete_method import DeleteMethodRule
 from .delete_row import DeleteRowRule
 from .delete_sp import DeleteSPRule
+from .eauthenticate import EAuthenticateRule
+from .eget import EGetRule
 from .encrypt import EncryptRule
 from .encrypt_finalize import EncryptFinalizeRule
 from .encrypt_init import EncryptInitRule
 from .end_session import EndSessionRule
+from .end_transaction import EndTransactionRule
+from .erase import EraseRule
+from .eset import ESetRule
 from .flush_log import FlushLogRule
 from .gen_key import GenKeyRule
 from .get import GetRule
@@ -37,6 +42,7 @@ from .issue_sp import IssueSPRule
 from .next import NextRule
 from .properties import PropertiesRule
 from .random import RandomRule
+from .reactivate import ReactivateRule
 from .remove_ace import RemoveACERule
 from .revert import RevertRule
 from .revert_sp import RevertSPRule
@@ -49,6 +55,7 @@ from .set_lag_low import SetLagLowRule
 from .set_package import SetPackageRule
 from .sign import SignRule
 from .start_session import StartSessionRule
+from .start_transaction import StartTransactionRule
 from .start_trusted_session import StartTrustedSessionRule
 from .stir import StirRule
 from .sync_session import SyncSessionRule
@@ -71,18 +78,23 @@ METHOD_RULES = {
     CreateRowRule.name: CreateRowRule(),
     DeleteRowRule.name: DeleteRowRule(),
     GetRule.name: GetRule(),
+    EGetRule.name: EGetRule(),
     SetRule.name: SetRule(),
+    ESetRule.name: ESetRule(),
     NextRule.name: NextRule(),
     GetFreeSpaceRule.name: GetFreeSpaceRule(),
     GetFreeRowsRule.name: GetFreeRowsRule(),
     DeleteMethodRule.name: DeleteMethodRule(),
     AuthenticateRule.name: AuthenticateRule(),
+    EAuthenticateRule.name: EAuthenticateRule(),
     GetACLRule.name: GetACLRule(),
     AddACERule.name: AddACERule(),
     RemoveACERule.name: RemoveACERule(),
     RevertRule.name: RevertRule(),
     RevertSPRule.name: RevertSPRule(),
     ActivateRule.name: ActivateRule(),
+    ReactivateRule.name: ReactivateRule(),
+    EraseRule.name: EraseRule(),
     GenKeyRule.name: GenKeyRule(),
     GetPackageRule.name: GetPackageRule(),
     SetPackageRule.name: SetPackageRule(),
@@ -114,6 +126,8 @@ METHOD_RULES = {
     CreateLogRule.name: CreateLogRule(),
     ClearLogRule.name: ClearLogRule(),
     FlushLogRule.name: FlushLogRule(),
+    StartTransactionRule.name: StartTransactionRule(),
+    EndTransactionRule.name: EndTransactionRule(),
 }
 
 __all__ = ["METHOD_RULES"]

@@ -650,8 +650,8 @@
             "Write": 1
           },
           "optional": {
-            "HostChallenge": "682faeaf2e51ec3d42fe7594c4aa448e92f9df315c9c82499907651fe21e81e4",
-            "HostSigningAuthority": "0000000900030002"
+            "HostChallenge": "7317200edd9ff86645603c57561c6babbf634f7fef6ae2413d1ad46a9647bfd6",
+            "HostSigningAuthority": "0000000900030001"
           }
         }
       },

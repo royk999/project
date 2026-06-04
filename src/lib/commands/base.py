@@ -42,7 +42,15 @@ class CommandRule:
         normalized = normalize_output_to_schema(output, schema)
         if normalized is not None:
             return normalized
-        return llm.normalize(output, schema, {"command": self.name})
+        return llm.normalize(
+            output,
+            schema,
+            {
+                "role": "output",
+                "entity": "command",
+                "command": self.name,
+            },
+        )
 
     def expected_output(self, request: CommandInput, state: OpalState) -> Dict[str, Any]:
         '''
