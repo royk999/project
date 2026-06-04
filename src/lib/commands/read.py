@@ -67,17 +67,45 @@ class ReadRule(CommandRule):
             return f"Pattern {pattern}"
         return seg.data or "Random Data"
 
+    @staticmethod
+    def _is_readable_data(result: Any) -> bool:
+        # A Read that exposes user data shows up as a concrete "Pattern <x>"
+        # result; error / underlying / shadow results are never user plaintext.
+        return isinstance(result, str) and result.strip().lower().startswith("pattern ")
+
+    def _intersecting_locked_range(self, state: OpalState, start: int, end: int):
+        # A read that overlaps a read-locked range (anywhere, not only at its
+        # start LBA) must not expose user data.
+        for lr in state.locking.ranges.values():
+            if lr.length_lba <= 0:
+                continue
+            lr_end = lr.start_lba + lr.length_lba - 1
+            if lr.start_lba <= end and start <= lr_end and lr.rl == 1:
+                return lr
+        return None
+
     def expected_output(self, request: CommandInput, state: OpalState) -> Dict[str, Any]:
         lba_range = self._extract_lba_range(request)
+        if not lba_range:
+            return {"command": "Read", "args": {"result": "Random Data"}, "_mode": "exact"}
+
+        start, end = lba_range
+        # A read-locked range must not return user data; the exact error phrasing
+        # is device-specific, so validation only forbids leaking real plaintext.
+        if self._intersecting_locked_range(state, start, end) is not None:
+            return {
+                "command": "Read",
+                "args": {"result": "Data Protection Error"},
+                "_mode": "locked",
+            }
+
+        lr, _, active_version = self._active_key_state(state, start)
+        seg = self._find_segment(state, start, end)
         result = "Random Data"
-        if lba_range:
-            start, end = lba_range
-            lr, _, active_version = self._active_key_state(state, start)
-            seg = self._find_segment(state, start, end)
-            if seg and (lr is None or lr.rl == 0):
-                if active_version is None or seg.key_version is None or seg.key_version == active_version:
-                    result = self._result_from_segment(seg)
-        return {"command": "Read", "args": {"result": result}}
+        if seg and (lr is None or lr.rl == 0):
+            if active_version is None or seg.key_version is None or seg.key_version == active_version:
+                result = self._result_from_segment(seg)
+        return {"command": "Read", "args": {"result": result}, "_mode": "exact"}
 
     def validate_output(
         self,
@@ -90,7 +118,16 @@ class ReadRule(CommandRule):
         cmd = normalized_output.get("command")
         if cmd and cmd != "Read":
             errors.append("Read output command mismatch")
+
         actual_result = (normalized_output.get("args") or {}).get("result")
+
+        if expected.get("_mode") == "locked":
+            # Any result that is not user plaintext (protection error, etc.) is a
+            # compliant response from a read-locked range.
+            if self._is_readable_data(actual_result):
+                errors.append("Read on a read-locked range returned user data")
+            return errors, []
+
         expected_result = (expected.get("args") or {}).get("result")
         if expected_result is not None and actual_result != expected_result:
             errors.append("Read result mismatch")

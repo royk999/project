@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1780326338597,
+  "lastScanned": 1780573092197,
   "projectRoot": "/home/mingeon/project",
   "techStack": {
     "languages": [
@@ -40,11 +40,23 @@
   },
   "customNotes": [],
   "directoryMap": {
+    "__pycache__": {
+      "path": "__pycache__",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1780573092192,
+      "keyFiles": [
+        "codex_fix_methods.cpython-312.pyc",
+        "evaluate.cpython-312.pyc",
+        "evaluate2.cpython-312.pyc",
+        "test_solver.cpython-312.pyc"
+      ]
+    },
     "artifacts": {
       "path": "artifacts",
       "purpose": null,
       "fileCount": 3,
-      "lastAccessed": 1780326338592,
+      "lastAccessed": 1780573092193,
       "keyFiles": [
         "README.md",
         "opal_proto.h",
@@ -55,7 +67,7 @@
       "path": "dataset",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1780326338594,
+      "lastAccessed": 1780573092194,
       "keyFiles": [
         "label.jsonl"
       ]
@@ -63,17 +75,31 @@
     "dataset2": {
       "path": "dataset2",
       "purpose": null,
-      "fileCount": 1,
-      "lastAccessed": 1780326338595,
+      "fileCount": 2,
+      "lastAccessed": 1780573092196,
       "keyFiles": [
+        "README.md",
         "label.jsonl"
+      ]
+    },
+    "minseop_test": {
+      "path": "minseop_test",
+      "purpose": null,
+      "fileCount": 10,
+      "lastAccessed": 1780573092196,
+      "keyFiles": [
+        "README_normalize_probe.md",
+        "benchmark_llm_latency.py",
+        "llm_latency_benchmark.json",
+        "llm_latency_benchmark_9b.json",
+        "llm_normalize_diff.jsonl"
       ]
     },
     "miscellaneous": {
       "path": "miscellaneous",
       "purpose": null,
       "fileCount": 7,
-      "lastAccessed": 1780326338596,
+      "lastAccessed": 1780573092196,
       "keyFiles": [
         "TCG_doc.md",
         "list.md",
@@ -86,7 +112,7 @@
       "path": "src",
       "purpose": "Source code",
       "fileCount": 2,
-      "lastAccessed": 1780326338596,
+      "lastAccessed": 1780573092196,
       "keyFiles": [
         "readme",
         "solver.py"
@@ -95,8 +121,8 @@
     "src/lib": {
       "path": "src/lib",
       "purpose": "Library code",
-      "fileCount": 6,
-      "lastAccessed": 1780326338597,
+      "fileCount": 7,
+      "lastAccessed": 1780573092197,
       "keyFiles": [
         "__init__.py",
         "engine.py",
@@ -104,6 +130,181 @@
       ]
     }
   },
-  "hotPaths": [],
+  "hotPaths": [
+    {
+      "path": "src/lib/commands/read.py",
+      "accessCount": 4,
+      "lastAccessed": 1780574964059,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/base.py",
+      "accessCount": 2,
+      "lastAccessed": 1780573465787,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/commands/base.py",
+      "accessCount": 2,
+      "lastAccessed": 1780573465925,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/commands/write.py",
+      "accessCount": 2,
+      "lastAccessed": 1780573499023,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/commands/protocol_events.py",
+      "accessCount": 2,
+      "lastAccessed": 1780573642515,
+      "type": "file"
+    },
+    {
+      "path": "miscellaneous/project.pdf",
+      "accessCount": 1,
+      "lastAccessed": 1780573354105,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/engine.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573360833,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/state.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573361323,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/models.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573361635,
+      "type": "file"
+    },
+    {
+      "path": "src/solver.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573371068,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/__init__.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573382486,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/commands/__init__.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573382951,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/llm.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573410306,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/utils.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573410652,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/start_session.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573411201,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/authenticate.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573411543,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/gen_key.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573457849,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/flush_log.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573473219,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/hash.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573473419,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/hmac.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573473649,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/random.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573473924,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/stir.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573474226,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/sign.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573474578,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/eget.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573495765,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/eset.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573495840,
+      "type": "file"
+    },
+    {
+      "path": "evaluate.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573561607,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/end_session.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573642029,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/set.py",
+      "accessCount": 1,
+      "lastAccessed": 1780573668845,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/methods/get.py",
+      "accessCount": 1,
+      "lastAccessed": 1780574306953,
+      "type": "file"
+    }
+  ],
   "userDirectives": []
 }
