@@ -43,7 +43,12 @@ class RuleEngine:
                     "type": "string",
                 },
                 "status_codes": "string",
-            }, context={"step": "input processing for method"})
+            }, context={
+                "role": "input",
+                "entity": "method",
+                "allowed_names": list(METHOD_RULES.keys()),
+                "step": "input processing for method",
+            })
             data["input"] = normalized_data
             return TestcaseStep.from_dict(data)
         
@@ -51,7 +56,12 @@ class RuleEngine:
             normalized_data = self.llm.normalize(data["input"], {
                 "command": "string",
                 "args": {"type": "dict"},
-            }, context={"step": "input processing for command"})
+            }, context={
+                "role": "input",
+                "entity": "command",
+                "allowed_names": list(COMMAND_RULES.keys()),
+                "step": "input processing for command",
+            })
             data["input"] = normalized_data
             return TestcaseStep.from_dict(data)
 

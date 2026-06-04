@@ -191,6 +191,7 @@ class OpalState:
     clock: ClockState = field(default_factory=ClockState)
     logs: LogState = field(default_factory=LogState)
     sp_lifecycles: Dict[str, str] = field(default_factory=dict)
+    transaction_depth: int = 0
     history: List[Dict[str, Any]] = field(default_factory=list)
 
     def get_or_create_table(self, uid: str) -> TableState:
